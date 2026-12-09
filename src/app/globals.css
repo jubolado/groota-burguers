@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-primary: #F7901A;
+  --color-brand-primary-hover: #DF7E0E;
+  --color-surface-warm: #F8EBD6;
+  --color-bg-light: #F7F7F7;
+  --color-bg-white: #FFFFFF;
+  --color-bg-dark: #000000;
+  --color-bg-charcoal: #0A0D0D;
+  --color-overlay-card: rgba(0, 0, 0, 0.45);
+  --color-text-primary: #000000;
+  --color-text-secondary: #686868;
+  --color-text-muted: #928D8B;
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-soft: #E5E5E5;
+  --color-border-subtle: #DFDFDF;
+  --color-border-muted: #BFBFBF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg-white);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  ::selection {
+    background-color: #F7901A;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F7901A;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom scrollbar aligned with Groota palette */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F7F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BFBFBF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F7901A;
+}
