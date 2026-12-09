@@ -14,9 +14,9 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function HomePage() {
   return (
-    <div className="w-full overflow-x-clip bg-surface-white">
+    <div className="w-full overflow-x-hidden bg-surface-white">
       {/* 1. HERO SECTION */}
-      <section className="relative isolate overflow-hidden bg-surface-charcoal text-ink-inverse">
+      <section className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-surface-charcoal py-8 text-ink-inverse lg:py-12">
         <div className="absolute inset-0 -z-10">
           <Image
             src="/images/burgers/supremo.jpg"
@@ -36,30 +36,30 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
+        <div className="mx-auto grid w-full max-w-container grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-7"
+            className="lg:col-span-6"
           >
-            <p className="font-script text-[25px] text-brand-primary sm:text-[30px]">
+            <p className="font-script text-[22px] text-brand-primary sm:text-[28px] lg:text-[30px]">
               Desde 2019 fazendo história na chapa
             </p>
 
-            <h1 className="mt-2 font-display text-[46px] font-extrabold uppercase leading-[0.98] tracking-[0.02em] text-ink-inverse sm:text-[62px] lg:text-[74px]">
+            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-[0.02em] text-ink-inverse sm:text-5xl lg:text-[64px] xl:text-[70px]">
               Hambúrguer artesanal de verdade, suculento até a última mordida.
             </h1>
 
-            <div className="my-6 h-[2px] w-28 bg-brand-primary" aria-hidden="true" />
+            <div className="my-4 h-[2px] w-24 bg-brand-primary sm:my-6 sm:w-28" aria-hidden="true" />
 
-            <p className="max-w-[56ch] text-[16px] leading-[1.65] text-ink-inverse-soft sm:text-[17px]">
+            <p className="max-w-[56ch] text-[15px] leading-[1.6] text-ink-inverse-soft sm:text-[17px] sm:leading-[1.65]">
               Blends frescos de 180g e smash selados na hora na chapa quente, pão brioche dourado
               na manteiga, bacon crocante, muito cheddar e a maionese especial que virou assinatura
               da <strong className="font-semibold text-ink-inverse">{siteConfig.name}</strong>.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4">
               <GoomerButton label="Pedir no Goomer" size="section" />
 
               <Link
@@ -76,16 +76,17 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="relative mx-auto w-full max-w-[430px] lg:col-span-5 lg:max-w-none"
+            className="relative mx-auto w-full max-w-[320px] lg:col-span-6 lg:max-w-[530px] xl:max-w-[570px]"
           >
-            <div className="relative aspect-[4/4.6] w-full overflow-hidden border border-ink-inverse/15 bg-surface-dark">
-              <Image
-                src="/images/burgers/supremo.jpg"
-                alt="Supremo — 2 suculentos burgers 180g, cheddar, bacon e maionese da casa"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 460px"
-                className="object-cover"
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ink-inverse/15 bg-surface-dark lg:aspect-[4/4.6]">
+              <video
+                src="/videos/hero-burger.mp4"
+                poster="/images/burgers/supremo.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-full w-full scale-[1.06] object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface-dark/90 via-surface-dark/45 to-transparent p-5 sm:p-6">
                 <span className="inline-block rounded-cta bg-brand-primary px-2.5 py-1 font-display text-[12px] font-bold uppercase leading-none tracking-[0.06em] text-ink-inverse">
@@ -215,7 +216,7 @@ export default function HomePage() {
       {/* 4. SEÇÃO "NOSSO PADRÃO ARTESANAL" COM FUNDO FOTOGRÁFICO MACRO ESCURO */}
       <section
         aria-labelledby="padrao-artesanal-heading"
-        className="relative isolate mt-[2px] w-full overflow-hidden bg-surface-dark text-ink-inverse"
+        className="relative isolate mt-[2px] flex min-h-[85vh] w-full items-center overflow-hidden bg-surface-dark py-20 text-ink-inverse lg:py-24"
       >
         {/* Fotografia Macro cobrindo 100% do fundo + Overlay Escuro bg-black/70 */}
         <div
@@ -225,7 +226,7 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
 
-        <div className="mx-auto max-w-container px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+        <div className="mx-auto w-full max-w-container px-5 sm:px-8 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -268,14 +269,14 @@ export default function HomePage() {
       </section>
 
       {/* 5. SEÇÃO EDITORIAL SPLIT 50/50 — NOSSA HISTÓRIA */}
-      <section aria-labelledby="historia-heading" className="w-full bg-surface-white">
-        <div className="mx-auto grid max-w-container grid-cols-1 lg:grid-cols-12">
+      <section aria-labelledby="historia-heading" className="flex min-h-[85vh] w-full items-center bg-surface-white py-20 lg:py-24">
+        <div className="mx-auto grid w-full max-w-container grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-            className="flex flex-col justify-center px-5 py-16 sm:px-10 lg:col-span-6 lg:px-16 lg:py-24 xl:px-20"
+            className="flex flex-col justify-center lg:col-span-6"
           >
             <h2
               id="historia-heading"
@@ -308,19 +309,21 @@ export default function HomePage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-            className="relative min-h-[380px] w-full sm:min-h-[460px] lg:col-span-6 lg:min-h-[560px]"
+            className="lg:col-span-6"
           >
-            <Image
-              src="/images/menu/groota-melt-vulcao.jpg"
-              alt="Hambúrguer artesanal servido na tábua oficial da Groota Burguers"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+            <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-2xl shadow-lg">
+              <Image
+                src="/images/menu/groota-melt-vulcao.jpg"
+                alt="Hambúrguer artesanal servido na tábua oficial da Groota Burguers"
+                fill
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="object-cover"
+              />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -328,7 +331,7 @@ export default function HomePage() {
       {/* 6. SEÇÃO FINAL DE ALTO CONTRASTE (#141414) — ONDE ENCONTRAR A GROOTA BURGUERS */}
       <section
         aria-labelledby="localizacao-heading"
-        className="relative isolate w-full overflow-hidden bg-[#141414] text-ink-inverse"
+        className="relative isolate flex min-h-[85vh] w-full items-center overflow-hidden bg-[#141414] py-20 text-ink-inverse lg:py-24"
       >
         {/* Textura/Imagem sutil escura sobre o fundo #141414 */}
         <div
@@ -341,7 +344,7 @@ export default function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10 lg:py-24">
+        <div className="mx-auto grid w-full max-w-container grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -407,12 +410,12 @@ export default function HomePage() {
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="lg:col-span-5"
           >
-            <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-none border border-ink-inverse/15 bg-surface-dark">
+            <div className="relative mx-auto aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl border border-ink-inverse/15 bg-surface-dark shadow-xl">
               <Image
                 src="/images/brand/letreiro-neon.jpg"
                 alt={`Ambiente e letreiro neon da ${siteConfig.name}`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 460px"
+                sizes="(max-width: 1024px) 100vw, 520px"
                 className="object-cover"
               />
             </div>
