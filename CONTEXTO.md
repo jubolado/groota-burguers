@@ -30,5 +30,5 @@
 - [x] Bloco 1: Setup do projeto + `src/config/site.ts` + Header e Footer globais
 - [x] Bloco 2: Página Inicial (`/`)
 - [x] Bloco 3: Página de Cardápio (`/menu`)
-- [ ] Bloco 4: Página de Contato (`/contato`)
+- [x] Bloco 4: Página de Contato (`/contato`)
 - [ ] Bloco 5: Polimento das animações (Framer Motion) e revisão mobile
